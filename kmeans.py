@@ -1,13 +1,20 @@
 # Hard-to-count dense K-Means clustered network with centroids
 # Goal: make visual counting difficult so students must use code to answer questions
 
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
-import networkx as nx
-
-from sklearn.cluster import KMeans
-from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
+try:
+    import matplotlib.pyplot as plt
+    import networkx as nx
+    import numpy as np
+    import pandas as pd
+    from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
+    from scipy.interpolate import griddata
+    from sklearn.cluster import KMeans
+except ModuleNotFoundError as exc:
+    missing_package = exc.name
+    raise SystemExit(
+        f"Missing dependency: {missing_package}. "
+        "Install project dependencies first, for example with `uv sync`."
+    ) from exc
 
 np.random.seed(42)
 
@@ -93,7 +100,7 @@ df = pd.DataFrame({
 # -------------------------------------------------
 # 4. KMeans clustering on node positions
 # -------------------------------------------------
-k = 7
+k = 3
 kmeans = KMeans(n_clusters=k, random_state=42, n_init=10)
 df["Cluster"] = kmeans.fit_predict(df[["X", "Y"]])
 centroids = kmeans.cluster_centers_
@@ -198,7 +205,6 @@ ax.set_zlabel("Energy")
 ax.legend()
 plt.show()
 
-from scipy.interpolate import griddata
 import matplotlib.cm as cm
 
 # -----------------------------
@@ -260,3 +266,4 @@ ax.set_zlabel("Energy")
 ax.legend()
 
 plt.show()
+
